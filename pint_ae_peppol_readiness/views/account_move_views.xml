@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_pint_ae_preflight" model="ir.ui.view">
+        <field name="name">account.move.form.pint.ae.preflight</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="after">
+                <div class="alert alert-danger mb-0" role="alert"
+                     invisible="einvoice_preflight_status != 'blocked' or state != 'draft'">
+                    <strong>PINT AE / Peppol Pre-Confirm Gate Blocked:</strong>
+                    Missing mandatory customer or company e-invoicing fields. Confirmation will be prevented until resolved.
+                    <field name="einvoice_preflight_summary" readonly="1" class="d-block mt-1"/>
+                    <button name="action_autofix_partner_from_invoice"
+                            type="object"
+                            string="Auto-Fix Customer Data"
+                            class="btn btn-sm btn-primary mt-2"/>
+                </div>
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="einvoice_preflight_status != 'warning' or state != 'draft'">
+                    <strong>PINT AE / Peppol Pre-Flight Notice:</strong>
+                    <field name="einvoice_preflight_summary" readonly="1" class="d-block mt-1"/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field name="einvoice_preflight_status" widget="badge"
+                       invisible="einvoice_preflight_status == 'not_applicable'"
+                       decoration-success="einvoice_preflight_status == 'ready'"
+                       decoration-warning="einvoice_preflight_status == 'warning'"
+                       decoration-danger="einvoice_preflight_status == 'blocked'"/>
+                <field name="einvoice_can_confirm" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

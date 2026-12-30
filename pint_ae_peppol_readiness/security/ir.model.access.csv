@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pint_ae_dashboard_user,pint.ae.readiness.dashboard.user,model_pint_ae_readiness_dashboard,account.group_account_invoice,1,1,1,1
+access_pint_ae_dashboard_manager,pint.ae.readiness.dashboard.manager,model_pint_ae_readiness_dashboard,account.group_account_manager,1,1,1,1
+access_pint_ae_cleanup_wizard_user,pint.ae.bulk.cleanup.wizard.user,model_pint_ae_bulk_cleanup_wizard,account.group_account_invoice,1,1,1,1
+access_pint_ae_cleanup_wizard_manager,pint.ae.bulk.cleanup.wizard.manager,model_pint_ae_bulk_cleanup_wizard,account.group_account_manager,1,1,1,1

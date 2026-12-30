@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_pint_ae_readiness" model="ir.ui.view">
+        <field name="name">res.partner.form.pint.ae.readiness</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="PINT AE &amp; Peppol Readiness" name="pint_ae_readiness">
+                    <div class="alert alert-danger mb-3" role="alert"
+                         invisible="einvoice_readiness_status not in ('missing_tax_id', 'invalid_address')">
+                        <strong>Action Required Before Invoicing:</strong>
+                        This customer has blocking PINT AE / EN 16931 errors that will cause Accredited Service Provider or Peppol rejection.
+                    </div>
+                    <div class="alert alert-success mb-3" role="alert"
+                         invisible="einvoice_readiness_status not in ('ready_pint_ae', 'peppol_verified')">
+                        <strong>E-Invoicing Ready:</strong>
+                        All mandatory tax, address, and electronic routing identifiers passed validation.
+                    </div>
+                    <group>
+                        <group string="Compliance Status">
+                            <field name="einvoice_standard" readonly="1"/>
+                            <field name="einvoice_readiness_status" widget="badge"
+                                   decoration-success="einvoice_readiness_status in ('ready_pint_ae', 'peppol_verified')"
+                                   decoration-danger="einvoice_readiness_status == 'missing_tax_id'"
+                                   decoration-warning="einvoice_readiness_status == 'invalid_address'"/>
+                            <field name="einvoice_readiness_score" widget="progressbar"/>
+                            <field name="einvoice_autofix_available" invisible="1"/>
+                        </group>
+                        <group string="PINT AE &amp; Peppol Identifiers">
+                            <field name="pint_ae_emirate_code"/>
+                            <field name="peppol_endpoint_id" placeholder="0235:1004567890"/>
+                            <field name="peppol_verified"/>
+                            <field name="xrechnung_leitweg_id" placeholder="991-12345-67"/>
+                        </group>
+                    </group>
+                    <group string="Diagnostics">
+                        <field name="einvoice_readiness_issues" nolabel="1" readonly="1"/>
+                    </group>
+                    <div class="mt-2">
+                        <button name="action_run_einvoice_autofix"
+                                type="object"
+                                string="Auto-Fix E-Invoicing Data"
+                                class="btn-primary me-2"
+                                invisible="not einvoice_autofix_available"/>
+                        <button name="action_mark_peppol_verified"
+                                type="object"
+                                string="Mark Peppol Verified"
+                                class="btn-secondary"
+                                invisible="peppol_verified"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_list_pint_ae_readiness" model="ir.ui.view">
+        <field name="name">res.partner.list.pint.ae.readiness</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='country_id']" position="after">
+                <field name="einvoice_standard" optional="show"/>
+                <field name="einvoice_readiness_status" widget="badge" optional="show"
+                       decoration-success="einvoice_readiness_status in ('ready_pint_ae', 'peppol_verified')"
+                       decoration-danger="einvoice_readiness_status == 'missing_tax_id'"
+                       decoration-warning="einvoice_readiness_status == 'invalid_address'"/>
+                <field name="einvoice_readiness_score" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
