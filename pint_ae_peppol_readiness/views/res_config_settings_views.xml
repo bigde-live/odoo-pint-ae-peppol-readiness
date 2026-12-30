@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_pint_ae" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.pint.ae</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="UAE PINT AE &amp; Peppol Data Readiness" name="pint_ae_readiness_block">
+                    <setting id="einvoice_readiness_enforcement_setting"
+                             string="Pre-Confirm Invoice Validation Gate"
+                             help="Block or warn accountants before clicking Confirm Invoice when buyer or seller TRN/VAT, UAE Emirate ISO code, or Peppol routing fields are missing.">
+                        <field name="einvoice_readiness_enforcement"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
