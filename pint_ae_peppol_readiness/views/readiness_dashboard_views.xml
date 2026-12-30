@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pint_ae_readiness_dashboard_form" model="ir.ui.view">
+        <field name="name">pint.ae.readiness.dashboard.form</field>
+        <field name="model">pint.ae.readiness.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="UAE PINT AE &amp; Peppol Portfolio Readiness" create="false" edit="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>UAE PINT AE &amp; Peppol Customer Portfolio Health</h1>
+                        <p class="text-muted">
+                            Track readiness ahead of the March 31, 2027 UAE FTA PINT AE mandate (5,000 AED/month penalty)
+                            and 2027 EU Peppol / XRechnung / KSeF mandates.
+                        </p>
+                    </div>
+                    <group>
+                        <group string="Portfolio KPIs">
+                            <field name="readiness_percentage" widget="progressbar"/>
+                            <field name="total_partners"/>
+                            <field name="ready_partners"/>
+                            <field name="peppol_verified_partners"/>
+                        </group>
+                        <group string="Blocking Risks &amp; Mandate Countdown">
+                            <field name="days_to_uae_deadline"/>
+                            <field name="uae_monthly_fine_risk_aed"/>
+                            <field name="missing_tax_partners"/>
+                            <field name="invalid_address_partners"/>
+                            <field name="autofixable_partners"/>
+                        </group>
+                    </group>
+                    <div class="mt-3">
+                        <button name="action_open_bulk_cleanup_wizard"
+                                type="object"
+                                string="Launch Bulk Cleanup Wizard"
+                                class="btn-primary me-2"/>
+                        <button name="action_open_non_ready_partners"
+                                type="object"
+                                string="Review Non-Ready Customers"
+                                class="btn-secondary"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pint_ae_bulk_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">pint.ae.bulk.cleanup.wizard.form</field>
+        <field name="model">pint.ae.bulk.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assisted Bulk Cleanup Wizard">
+                <group>
+                    <group string="Normalization Rules">
+                        <field name="normalize_vat_spacing"/>
+                        <field name="normalize_uae_emirates"/>
+                        <field name="derive_peppol_endpoints"/>
+                        <field name="normalize_phones"/>
+                    </group>
+                    <group string="Selection">
+                        <field name="partner_count" readonly="1"/>
+                    </group>
+                </group>
+                <field name="partner_ids">
+                    <list>
+                        <field name="name"/>
+                        <field name="country_id"/>
+                        <field name="vat"/>
+                        <field name="einvoice_readiness_status" widget="badge"/>
+                        <field name="einvoice_readiness_score"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply_bulk_cleanup"
+                            type="object"
+                            string="Apply Bulk Auto-Fix"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pint_ae_readiness_dashboard" model="ir.actions.act_window">
+        <field name="name">PINT AE &amp; Peppol Readiness Dashboard</field>
+        <field name="res_model">pint.ae.readiness.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="action_pint_ae_bulk_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Cleanup Wizard</field>
+        <field name="res_model">pint.ae.bulk.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_pint_ae_readiness_root"
+              name="PINT AE &amp; Peppol Readiness"
+              parent="account.menu_finance_reports"
+              sequence="85"/>
+
+    <menuitem id="menu_pint_ae_readiness_dashboard"
+              name="Portfolio Health Dashboard"
+              parent="menu_pint_ae_readiness_root"
+              action="action_pint_ae_readiness_dashboard"
+              sequence="10"/>
+
+    <menuitem id="menu_pint_ae_bulk_cleanup"
+              name="Bulk Cleanup Wizard"
+              parent="menu_pint_ae_readiness_root"
+              action="action_pint_ae_bulk_cleanup_wizard"
+              sequence="20"/>
+</odoo>
