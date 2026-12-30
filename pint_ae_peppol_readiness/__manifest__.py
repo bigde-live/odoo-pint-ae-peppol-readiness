@@ -18,7 +18,7 @@ Key Features:
 - Peppol EAS Endpoint validation & auto-derivation (0235, 0204, 0208, 9930, 9945, 9950)
 - Customer Portfolio Health Dashboard (% ready before March 31, 2027) & 1-click Bulk Cleanup Wizard
     """,
-    "author": "Bigde Compliance Labs",
+    "author": "BIGDE",
     "website": "https://bigde.live",
     "live_test_url": "https://bigde.live/guides/uae-pint-ae-peppol-ksef-einvoice-validator",
     "support": "support@bigde.live",
